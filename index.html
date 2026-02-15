@@ -11,7 +11,6 @@ body {
     background: #000;
     font-family: Georgia, serif;
     color: #e6e6e6;
-    overflow: hidden;
 }
 
 /* ===== DESZCZ ===== */
@@ -36,14 +35,13 @@ body {
     to { transform: translateY(110vh); }
 }
 
-/* ===== MGŁA (działa bez obrazków) ===== */
+/* ===== MGŁA ===== */
 #fog {
     position: fixed;
     width: 200%;
     height: 200%;
-    background: radial-gradient(circle at 20% 40%, rgba(255,255,255,0.06), transparent 60%),
-                radial-gradient(circle at 70% 60%, rgba(255,255,255,0.05), transparent 60%),
-                radial-gradient(circle at 50% 80%, rgba(255,255,255,0.04), transparent 70%);
+    background: radial-gradient(circle at 20% 40%, rgba(255,255,255,0.05), transparent 60%),
+                radial-gradient(circle at 70% 60%, rgba(255,255,255,0.04), transparent 60%);
     animation: fogMove 60s linear infinite;
     pointer-events: none;
     z-index: 2;
@@ -59,29 +57,25 @@ body {
 #book {
     position: relative;
     z-index: 3;
-    width: 85%;
+    width: 95%;
     max-width: 900px;
-    height: 85vh;
-    margin: 5vh auto;
-    background: rgba(10, 10, 10, 0.96);
-    padding: 50px;
-    box-shadow: 0 0 80px rgba(255,0,0,0.2);
+    margin: 40px auto;
+    background: rgba(10, 10, 10, 0.95);
+    padding: 30px;
+    box-shadow: 0 0 60px rgba(255,0,0,0.2);
     border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
 }
 
 #content {
-    overflow: hidden;
     white-space: pre-wrap;
     line-height: 1.8;
-    font-size: 18px;
-    animation: fadeIn 0.5s ease;
+    font-size: 17px;
 }
 
+/* ===== PRZYCISK ===== */
 button {
-    align-self: center;
+    display: block;
+    margin: 40px auto 10px auto;
     padding: 12px 40px;
     background: #8b0000;
     border: none;
@@ -90,25 +84,17 @@ button {
     letter-spacing: 2px;
     cursor: pointer;
     border-radius: 6px;
-    transition: 0.3s;
 }
 
 button:hover {
     background: #c40000;
-    transform: scale(1.05);
 }
 
 #pageNumber {
-    position: absolute;
-    bottom: 15px;
-    right: 30px;
+    text-align: center;
     font-size: 14px;
     color: #888;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(5px); }
-    to { opacity: 1; transform: translateY(0); }
+    margin-bottom: 20px;
 }
 </style>
 </head>
@@ -666,7 +652,7 @@ POWIEŚĆ W TRAKCIE TWORZENIA, PROSZĘ WRÓCIĆ ZA KILKA DNI…
 /* ===== DESZCZ ===== */
 function createRain() {
     const rain = document.getElementById("rain");
-    const drops = 250;
+    const drops = 200;
 
     for (let i = 0; i < drops; i++) {
         const drop = document.createElement("div");
@@ -680,7 +666,7 @@ function createRain() {
 createRain();
 
 /* ===== STRONY ===== */
-const TOTAL_PAGES = 180; // ← zmień ile chcesz
+const TOTAL_PAGES = 50; // ← zmień ile chcesz
 
 const text = document.getElementById("rawText").value.replace(/\r/g, "");
 const lines = text.split("\n");
@@ -702,12 +688,10 @@ for (let i = 0; i < TOTAL_PAGES; i++) {
 }
 
 function renderPage() {
-    contentDiv.style.animation = "none";
-    void contentDiv.offsetWidth;
-    contentDiv.style.animation = "fadeIn 0.5s ease";
-
     contentDiv.textContent = pages[currentPage];
     pageNumberDiv.textContent = "Strona " + (currentPage + 1) + " / " + TOTAL_PAGES;
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
 
     if (currentPage === TOTAL_PAGES - 1) {
         document.querySelector("button").innerText = "KONIEC";
@@ -734,4 +718,4 @@ renderPage();
 
 </body>
 </html>
-...
+
